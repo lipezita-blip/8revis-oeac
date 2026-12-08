@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado de Período Simples — Língua Portuguesa</title>
+  <!-- Fonte Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Ajustes suaves de transição e legibilidade para impressão/print */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+  <!-- Contêiner principal da aplicação -->
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Barra superior fixa/limpa -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 no-print">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+            PS
+          </div>
+          <div class="truncate">
+            <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base block truncate">
+              Simulado de Período Simples
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+              Análise sintática • Língua Portuguesa
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Indicador discreto de progresso quando em prova -->
+          <span id="header-progress-badge" class="hidden text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+            0 / 0
+          </span>
+
+          <!-- Botão de alternância de tema claro/escuro -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Alternar tema claro ou escuro"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+          >
+            <!-- Ícone Sol (visível no modo escuro) -->
+            <svg id="sun-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Ícone Lua (visível no modo claro) -->
+            <svg id="moon-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Área de conteúdo principal -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <!-- TELA 1: INICIAL / INSTRUÇÕES -->
+      <section id="start-screen" class="space-y-6">
+        <!-- Banner de destaque sobre o envio do print -->
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/70 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-sm sm:text-base font-bold text-amber-950 dark:text-amber-200">
+                Atenção obrigatória: tire um print da pontuação final e envie!
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-300/90 leading-relaxed">
+                Ao concluir todas as questões, será exibida a tela com o resumo da sua pontuação (acertos, erros e percentual). <strong>Tire um print (captura de tela) dessa pontuação final</strong> e envie no canal combinado com seu professor ou responsável.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão principal de apresentação e configuração -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+              12 Questões • Período Simples
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Simulado de Análise Sintática do Período Simples
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Pratique os principais conteúdos do período simples em orações declarativas e informativas, abrangendo tipos de sujeito, tipos de predicado, transitividade verbal, adjunto adverbial, complemento nominal e aposto.
+            </p>
+          </div>
+
+          <!-- Tópicos cobrados -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
+              <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                Sujeito e Predicado
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Sujeito simples, composto, oculto (desinencial), indeterminado, oração sem sujeito; predicado verbal, nominal e verbo-nominal.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70">
+              <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                Verbos e Termos da Oração
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Transitividade verbal (VI, VTD, VTI, VTDI), adjunto adverbial, complemento nominal e aposto.
+              </p>
+            </div>
+          </div>
+
+          <!-- Campo opcional para nome do aluno -->
+          <div class="space-y-2 pt-2">
+            <label for="student-name-input" class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+              Nome do aluno <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(opcional — aparecerá no resumo final do print)</span>
+            </label>
+            <input
+              id="student-name-input"
+              type="text"
+              maxlength="80"
+              placeholder="Ex.: Mariana Souza"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm sm:text-base"
+            />
+          </div>
+
+          <!-- Modo de feedback -->
+          <div class="space-y-2">
+            <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+              Preferência de feedback
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 cursor-pointer transition bg-slate-50/50 dark:bg-slate-800/40">
+                <input
+                  type="radio"
+                  name="feedback-mode"
+                  value="immediate"
+                  checked
+                  class="mt-1 w-4 h-4 text-indigo-600 focus:ring-indigo-500"
+                />
+                <div>
+                  <span class="block text-sm font-semibold text-slate-900 dark:text-white">Feedback imediato</span>
+                  <span class="block text-xs text-slate-500 dark:text-slate-400">Mostra acerto/erro e explicação logo após responder cada questão.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 cursor-pointer transition bg-slate-50/50 dark:bg-slate-800/40">
+                <input
+                  type="radio"
+                  name="feedback-mode"
+                  value="end"
+                  class="mt-1 w-4 h-4 text-indigo-600 focus:ring-indigo-500"
+                />
+                <div>
+                  <span class="block text-sm font-semibold text-slate-900 dark:text-white">Feedback ao finalizar</span>
+                  <span class="block text-xs text-slate-500 dark:text-slate-400">Responde todas as questões e vê a correção completa ao final.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Instruções detalhadas antes de iniciar -->
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Como realizar o simulado e enviar o resultado:</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li>Preencha seu nome (opcional) e escolha o modo de feedback desejado.</li>
+              <li>Leia cada oração com atenção e marque a alternativa correta.</li>
+              <li>Avance até a última questão e clique em <strong>Finalizar Simulado</strong>.</li>
+              <li>Na tela de resultado, <strong>tire um print (captura de tela) da pontuação final</strong> e envie para avaliação.</li>
+            </ol>
+          </div>
+
+          <!-- Botão iniciar -->
+          <div class="pt-2">
+            <button
+              id="start-quiz-btn"
+              type="button"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Iniciar Simulado</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 2: SIMULADO EM ANDAMENTO -->
+      <section id="quiz-screen" class="hidden space-y-6">
+        <!-- Barra de progresso e informações da questão -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="question-counter" class="text-sm font-bold text-slate-900 dark:text-white">
+                Questão 1 de 12
+              </span>
+              <span id="question-topic-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+                Tópico
+              </span>
+            </div>
+            <span id="progress-percent-text" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              0% concluído
+            </span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <!-- Navegador rápido por bolinhas/números -->
+          <div id="question-dots" class="flex flex-wrap gap-1.5 pt-1" aria-label="Navegação entre questões"></div>
+        </div>
+
+        <!-- Cartão da questão atual -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="space-y-3">
+            <p id="question-prompt" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed"></p>
+            <blockquote id="question-sentence-box" class="hidden px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border-l-4 border-indigo-500 text-slate-800 dark:text-slate-100 font-medium text-sm sm:text-base"></blockquote>
+          </div>
+
+          <!-- Alternativas -->
+          <div id="options-container" class="space-y-3" role="radiogroup" aria-label="Alternativas da questão"></div>
+
+          <!-- Caixa de feedback imediato (quando ativado) -->
+          <div id="immediate-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-1.5">
+            <div class="flex items-center gap-2 font-bold" id="immediate-feedback-title"></div>
+            <p id="immediate-feedback-explanation" class="text-slate-700 dark:text-slate-200"></p>
+          </div>
+
+          <!-- Aviso de validação caso tente avançar sem responder no modo imediato ou finalizar incompleto -->
+          <div id="validation-message" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 px-4 py-3 text-xs sm:text-sm font-medium"></div>
+
+          <!-- Botões de navegação -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button
+              id="prev-question-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Anterior
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <button
+                id="next-question-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+              >
+                Próxima
+              </button>
+
+              <button
+                id="finish-quiz-btn"
+                type="button"
+                class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+              >
+                Finalizar Simulado
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA 3: RESULTADO FINAL E INSTRUÇÃO DE PRINT -->
+      <section id="result-screen" class="hidden space-y-6">
+        <!-- Destaque principal para tirar print e enviar -->
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/60 border-2 border-amber-400 dark:border-amber-600 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h2 class="text-base sm:text-lg font-extrabold text-amber-950 dark:text-amber-100">
+                Tire um print desta tela de pontuação final e envie!
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200/90 leading-relaxed">
+                Seu resultado abaixo reúne sua pontuação, percentual de acertos e resumo de desempenho. Faça uma captura de tela (print) desta área e envie para o responsável ou professor conforme combinado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão imprimível/capturável com o resumo da pontuação -->
+        <div id="printable-summary-card" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                Comprovante de Desempenho • Período Simples
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+                Pontuação Final
+              </h1>
+              <p id="result-student-line" class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                Aluno(a): <strong class="font-semibold">Não informado</strong>
+              </p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="block text-xs text-slate-500 dark:text-slate-400">Data e hora</span>
+              <span id="result-timestamp" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"></span>
+            </div>
+          </div>
+
+          <!-- Métricas principais -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70">
+              <span class="block text-xs font-semibold text-indigo-700 dark:text-indigo-300">Pontuação</span>
+              <span id="score-fraction" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 dark:text-white mt-1 block">0/0</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/70">
+              <span class="block text-xs font-semibold text-emerald-700 dark:text-emerald-300">Acertos</span>
+              <span id="correct-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 block">0</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/70 dark:border-rose-800/70">
+              <span class="block text-xs font-semibold text-rose-700 dark:text-rose-300">Erros</span>
+              <span id="wrong-count" class="text-2xl sm:text-3xl font-extrabold text-rose-700 dark:text-rose-300 mt-1 block">0</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Aproveitamento</span>
+              <span id="percentage-score" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 block">0%</span>
+            </div>
+          </div>
+
+          <!-- Mensagem de desempenho -->
+          <div id="performance-message-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+
+          <!-- Botões de ação: refazer e imprimir/salvar PDF -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+            <button
+              id="retry-quiz-btn"
+              type="button"
+              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+            >
+              Refazer Simulado
+            </button>
+
+            <button
+              id="print-page-btn"
+              type="button"
+              class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm transition cursor-pointer"
+            >
+              Imprimir / Salvar Resumo
+            </button>
+          </div>
+        </div>
+
+        <!-- Gabarito comentado detalhado -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              Gabarito Comentado
+            </h3>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Revisão questão a questão
+            </span>
+          </div>
+
+          <div id="review-list" class="space-y-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé informativo -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+      Simulado interativo de Língua Portuguesa • Foco exclusivo em Período Simples. Lembre-se de tirar um print da pontuação final e enviar.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Banco de questões focado exclusivamente em Período Simples.
+     * Critério rigoroso: nenhuma pergunta, alternativa, oração de exemplo ou explicação utiliza vocativo.
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "Sujeito Simples",
+        prompt: "Identifique a classificação correta do sujeito na oração a seguir:",
+        sentence: "As novas bibliotecas públicas inauguraram salas de estudo silenciosas ontem à tarde.",
+        options: [
+          "Sujeito simples, cujo núcleo é \"bibliotecas\".",
+          "Sujeito composto, formado por \"bibliotecas\" e \"salas\".",
+          "Sujeito oculto (desinencial), identificado pela desinência verbal.",
+          "Oração sem sujeito, pois trata de fenômeno climático."
+        ],
+        correctIndex: 0,
+        explanation: "A oração possui um único núcleo do sujeito: \"bibliotecas\" (acompanhado dos adjuntos adnominais \"As\" e \"novas\" e da locução adjetiva \"públicas\"). \"Salas\" integra o complemento do verbo \"inauguraram\"."
+      },
+      {
+        id: 2,
+        topic: "Sujeito Composto",
+        prompt: "Assinale a alternativa que apresenta um sujeito composto:",
+        sentence: "A leitura diária e a escrita constante ampliam o repertório vocabular dos estudantes.",
+        options: [
+          "Apenas \"A leitura diária\" exerce a função de sujeito.",
+          "O sujeito é composto, com os núcleos \"leitura\" e \"escrita\".",
+          "Trata-se de sujeito indeterminado, já que o verbo está no plural.",
+          "A oração não possui sujeito explícito."
+        ],
+        correctIndex: 1,
+        explanation: "O verbo \"ampliam\" concorda no plural com dois núcleos explícitos do sujeito: \"leitura\" e \"escrita\", ligados pela conjunção \"e\"."
+      },
+      {
+        id: 3,
+        topic: "Sujeito Oculto (Desinencial)",
+        prompt: "Qual é a classificação do sujeito na oração abaixo?",
+        sentence: "Revisamos todos os relatórios técnicos antes da reunião de planejamento.",
+        options: [
+          "Sujeito indeterminado.",
+          "Oração sem sujeito.",
+          "Sujeito oculto (desinencial), referente à primeira pessoa do plural (nós).",
+          "Sujeito composto por \"relatórios\" e \"reunião\"."
+        ],
+        correctIndex: 2,
+        explanation: "A desinência \"-mos\" do verbo \"Revisamos\" indica claramente o sujeito \"nós\", que não aparece expresso na oração, caracterizando sujeito oculto ou desinencial."
+      },
+      {
+        id: 4,
+        topic: "Sujeito Indeterminado",
+        prompt: "Analise a oração a seguir e marque a classificação adequada do sujeito:",
+        sentence: "Precisa-se de voluntários comprometidos para o projeto de reflorestamento.",
+        options: [
+          "Sujeito simples: \"voluntários comprometidos\".",
+          "Sujeito indeterminado, com verbo intransitivo acompanhado da partícula \"se\".",
+          "Sujeito oculto (ele/ela).",
+          "Oração sem sujeito, por conter o verbo \"precisar\"."
+        ],
+        correctIndex: 1,
+        explanation: "O verbo \"precisar\" no sentido de ter necessidade é transitivo indireto (pede a preposição \"de\"). Quando acompanhado do índice de indeterminação do sujeito \"se\" na 3ª pessoa do singular, indica sujeito indeterminado."
+      },
+      {
+        id: 5,
+        topic: "Oração Sem Sujeito",
+        prompt: "Em qual das orações abaixo ocorre oração sem sujeito (sujeito inexistente)?",
+        sentence: "Faz três semanas que as chuvas cessaram na região serrana.",
+        options: [
+          "Ocorre oração sem sujeito, pois o verbo \"fazer\" indica tempo decorrido.",
+          "O sujeito simples é \"três semanas\".",
+          "O sujeito é indeterminado, pois \"faz\" está na 3ª pessoa do singular.",
+          "O sujeito oculto é \"ele\"."
+        ],
+        correctIndex: 0,
+        explanation: "O verbo \"fazer\" empregado para exprimir tempo decorrido é impessoal, formando oração sem sujeito e permanecendo invariável na 3ª pessoa do singular."
+      },
+      {
+        id: 6,
+        topic: "Predicado Verbal",
+        prompt: "Classifique o predicado da oração seguinte:",
+        sentence: "Os cientistas apresentaram os resultados finais da pesquisa no congresso.",
+        options: [
+          "Predicado nominal, cujo núcleo é o substantivo \"resultados\".",
+          "Predicado verbo-nominal, pois há dois núcleos nominais.",
+          "Predicado verbal, centrado no verbo transitivo direto \"apresentaram\".",
+          "Predicado nominal, pois \"finais\" funciona como predicativo do sujeito."
+        ],
+        correctIndex: 2,
+        explanation: "O predicado tem como núcleo apenas o verbo significativo \"apresentaram\", sem predicativo do sujeito ou do objeto; portanto, é predicado verbal."
+      },
+      {
+        id: 7,
+        topic: "Predicado Nominal",
+        prompt: "Qual é a classificação do predicado na oração a seguir?",
+        sentence: "A encomenda chegou intacta ao endereço indicado.",
+        options: [
+          "Predicado verbal, pois o verbo \"chegou\" indica ação.",
+          "Predicado nominal, cujo núcleo é o verbo \"chegou\".",
+          "Predicado verbo-nominal, com núcleo verbal \"chegou\" e predicativo do sujeito \"intacta\".",
+          "Predicado nominal, com núcleo \"encomenda\"."
+        ],
+        correctIndex: 2,
+        explanation: "A oração reúne uma ação/ocorrência expressa pelo verbo \"chegou\" e um estado atribuído ao sujeito (\"A encomenda\") pelo adjetivo \"intacta\" (predicativo do sujeito). Há dois núcleos: um verbal e um nominal."
+      },
+      {
+        id: 8,
+        topic: "Predicado Verbo-Nominal",
+        prompt: "Identifique a alternativa que apresenta um predicado nominal:",
+        sentence: "As ruas do bairro histórico permanecem arborizadas durante todo o ano.",
+        options: [
+          "Predicado nominal, com verbo de ligação \"permanecem\" e predicativo do sujeito \"arborizadas\".",
+          "Predicado verbal, cujo núcleo é \"arborizadas\".",
+          "Predicado verbo-nominal, pois \"bairro histórico\" funciona como predicativo.",
+          "Oração sem predicado por apresentar verbo de estado."
+        ],
+        correctIndex: 0,
+        explanation: "\"Permanecem\" atua como verbo de ligação entre o sujeito \"As ruas do bairro histórico\" e o predicativo do sujeito \"arborizadas\", configurando predicado nominal."
+      },
+      {
+        id: 9,
+        topic: "Transitividade Verbal",
+        prompt: "Sobre a transitividade do verbo destacado na oração abaixo, assinale a opção correta:",
+        sentence: "A diretora entregou os certificados aos participantes do curso.",
+        options: [
+          "Verbo intransitivo, pois não exige complemento.",
+          "Verbo transitivo direto e indireto (bitransitivo): pede objeto direto (\"os certificados\") e objeto indireto (\"aos participantes do curso\").",
+          "Verbo transitivo indireto, exigindo apenas complemento com preposição.",
+          "Verbo de ligação, ligando \"diretora\" a \"certificados\"."
+        ],
+        correctIndex: 1,
+        explanation: "Quem entrega, entrega alguma coisa (\"os certificados\" — objeto direto) a alguém (\"aos participantes do curso\" — objeto indireto). Trata-se de verbo transitivo direto e indireto."
+      },
+      {
+        id: 10,
+        topic: "Adjunto Adverbial",
+        prompt: "Na oração a seguir, qual termo exerce a função de adjunto adverbial?",
+        sentence: "Os atletas treinaram intensamente na pista coberta.",
+        options: [
+          "\"Os atletas\", que indica circunstância de intensidade.",
+          "\"A pista\", que funciona como objeto direto.",
+          "\"Intensamente\" (adjunto adverbial de modo) e \"na pista coberta\" (adjunto adverbial de lugar).",
+          "\"Treinaram\", que é um advérbio de modo."
+        ],
+        correctIndex: 2,
+        explanation: "\"Intensamente\" modifica o verbo \"treinaram\" indicando modo, e \"na pista coberta\" indica lugar. Ambos funcionam como adjuntos adverbiais no período simples."
+      },
+      {
+        id: 11,
+        topic: "Complemento Nominal",
+        prompt: "Assinale a alternativa que identifica corretamente o complemento nominal na oração:",
+        sentence: "A equipe demonstrou total confiança na proposta apresentada.",
+        options: [
+          "\"na proposta apresentada\", que completa o sentido do substantivo abstrato \"confiança\" com valor passivo/alvo.",
+          "\"A equipe\", que complementa o nome \"confiança\".",
+          "\"total\", que funciona como adjunto adverbial de intensidade.",
+          "\"demonstrou\", que é complemento nominal de \"equipe\"."
+        ],
+        correctIndex: 0,
+        explanation: "O substantivo abstrato \"confiança\" exige complemento regido pela preposição \"em\" (\"na proposta apresentada\"), caracterizando complemento nominal."
+      },
+      {
+        id: 12,
+        topic: "Aposto",
+        prompt: "Identifique a função sintática do termo destacado entre vírgulas na oração abaixo:",
+        sentence: "Brasília, capital do Brasil, recebeu delegações de vários países.",
+        options: [
+          "Adjunto adverbial de lugar.",
+          "Complemento nominal de \"Brasília\".",
+          "Aposto explicativo, pois esclarece e identifica o termo anterior \"Brasília\".",
+          "Predicado nominal da oração."
+        ],
+        correctIndex: 2,
+        explanation: "A expressão \"capital do Brasil\" explica e equivale sintaticamente a \"Brasília\", desempenhando o papel de aposto explicativo."
+      }
+    ];
+
+    // Estado da aplicação
+    const state = {
+      studentName: "",
+      feedbackMode: "immediate", // "immediate" | "end"
+      currentIndex: 0,
+      answers: Array(QUESTIONS.length).fill(null),
+      finishedAt: null
+    };
+
+    // Referências de elementos do DOM
+    const els = {
+      startScreen: document.getElementById("start-screen"),
+      quizScreen: document.getElementById("quiz-screen"),
+      resultScreen: document.getElementById("result-screen"),
+      headerProgressBadge: document.getElementById("header-progress-badge"),
+      studentNameInput: document.getElementById("student-name-input"),
+      startQuizBtn: document.getElementById("start-quiz-btn"),
+      questionCounter: document.getElementById("question-counter"),
+      questionTopicBadge: document.getElementById("question-topic-badge"),
+      progressPercentText: document.getElementById("progress-percent-text"),
+      progressBarFill: document.getElementById("progress-bar-fill"),
+      questionDots: document.getElementById("question-dots"),
+      questionPrompt: document.getElementById("question-prompt"),
+      questionSentenceBox: document.getElementById("question-sentence-box"),
+      optionsContainer: document.getElementById("options-container"),
+      immediateFeedbackBox: document.getElementById("immediate-feedback-box"),
+      immediateFeedbackTitle: document.getElementById("immediate-feedback-title"),
+      immediateFeedbackExplanation: document.getElementById("immediate-feedback-explanation"),
+      validationMessage: document.getElementById("validation-message"),
+      prevQuestionBtn: document.getElementById("prev-question-btn"),
+      nextQuestionBtn: document.getElementById("next-question-btn"),
+      finishQuizBtn: document.getElementById("finish-quiz-btn"),
+      resultStudentLine: document.getElementById("result-student-line"),
+      resultTimestamp: document.getElementById("result-timestamp"),
+      scoreFraction: document.getElementById("score-fraction"),
+      correctCount: document.getElementById("correct-count"),
+      wrongCount: document.getElementById("wrong-count"),
+      percentageScore: document.getElementById("percentage-score"),
+      performanceMessageBox: document.getElementById("performance-message-box"),
+      reviewList: document.getElementById("review-list"),
+      retryQuizBtn: document.getElementById("retry-quiz-btn"),
+      printPageBtn: document.getElementById("print-page-btn"),
+      themeToggleBtn: document.getElementById("theme-toggle-btn"),
+      sunIcon: document.getElementById("sun-icon"),
+      moonIcon: document.getElementById("moon-icon")
+    };
+
+    /**
+     * Inicializa e sincroniza o tema claro/escuro com preferência do sistema ou escolha salva.
+     */
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem("simulado_ps_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const useDark = savedTheme ? savedTheme === "dark" : prefersDark;
+        applyTheme(useDark);
+      } catch (err) {
+        applyTheme(false);
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      els.sunIcon.classList.toggle("hidden", !isDark);
+      els.moonIcon.classList.toggle("hidden", isDark);
+    }
+
+    els.themeToggleBtn.addEventListener("click", () => {
+      const isCurrentlyDark = document.documentElement.classList.contains("dark");
+      const nextDark = !isCurrentlyDark;
+      applyTheme(nextDark);
+      try {
+        localStorage.setItem("simulado_ps_theme", nextDark ? "dark" : "light");
+      } catch (err) {
+        // Ignora restrição de armazenamento se ocorrer
+      }
+    });
+
+    /**
+     * Alterna entre as telas principais da aplicação.
+     */
+    function showScreen(screenName) {
+      els.startScreen.classList.toggle("hidden", screenName !== "start");
+      els.quizScreen.classList.toggle("hidden", screenName !== "quiz");
+      els.resultScreen.classList.toggle("hidden", screenName !== "result");
+      els.headerProgressBadge.classList.toggle("hidden", screenName !== "quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Inicia uma nova tentativa do simulado.
+     */
+    function startQuiz() {
+      const rawName = els.studentNameInput.value.trim();
+      state.studentName = rawName;
+
+      const selectedMode = document.querySelector('input[name="feedback-mode"]:checked');
+      state.feedbackMode = selectedMode ? selectedMode.value : "immediate";
+
+      state.currentIndex = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      state.finishedAt = null;
+
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    /**
+     * Atualiza barra de progresso e botões de navegação por número.
+     */
+    function updateProgressUI() {
+      const total = QUESTIONS.length;
+      const answeredCount = state.answers.filter((a) => a !== null).length;
+      const percent = Math.round((answeredCount / total) * 100);
+
+      els.questionCounter.textContent = `Questão ${state.currentIndex + 1} de ${total}`;
+      els.progressPercentText.textContent = `${percent}% respondido (${answeredCount}/${total})`;
+      els.progressBarFill.style.width = `${percent}%`;
+      els.headerProgressBadge.textContent = `${answeredCount}/${total} respondidas`;
+
+      els.questionDots.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[idx] !== null;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(idx + 1);
+        btn.setAttribute("aria-label", `Ir para questão ${idx + 1}`);
+
+        let classes = "w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer border ";
+        if (isCurrent) {
+          classes += "bg-indigo-600 text-white border-indigo-600 shadow-sm";
+        } else if (isAnswered) {
+          classes += "bg-indigo-50 text-indigo-700 border-indigo-300 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-700";
+        } else {
+          classes += "bg-white text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          hideValidation();
+          state.currentIndex = idx;
+          renderQuestion();
+        });
+        els.questionDots.appendChild(btn);
+      });
+    }
+
+    /**
+     * Renderiza a questão atual, alternativas e feedback imediato (se aplicável).
+     */
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const userAnswer = state.answers[state.currentIndex];
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+
+      updateProgressUI();
+
+      els.questionTopicBadge.textContent = q.topic;
+      els.questionPrompt.textContent = q.prompt;
+
+      if (q.sentence) {
+        els.questionSentenceBox.textContent = `"${q.sentence}"`;
+        els.questionSentenceBox.classList.remove("hidden");
+      } else {
+        els.questionSentenceBox.textContent = "";
+        els.questionSentenceBox.classList.add("hidden");
+      }
+
+      els.optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optionText, optIdx) => {
+        const isSelected = userAnswer === optIdx;
+        const showImmediateResult = state.feedbackMode === "immediate" && userAnswer !== null;
+        const isCorrectOption = optIdx === q.correctIndex;
+
+        const optionBtn = document.createElement("button");
+        optionBtn.type = "button";
+        optionBtn.setAttribute("role", "radio");
+        optionBtn.setAttribute("aria-checked", String(isSelected));
+
+        let cardStyle = "w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 cursor-pointer ";
+
+        if (showImmediateResult) {
+          if (isCorrectOption) {
+            cardStyle += "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100";
+          } else if (isSelected && !isCorrectOption) {
+            cardStyle += "bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100";
+          } else {
+            cardStyle += "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-80";
+          }
+        } else if (isSelected) {
+          cardStyle += "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-600 text-indigo-950 dark:text-indigo-100 ring-1 ring-indigo-600";
+        } else {
+          cardStyle += "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-800 dark:text-slate-200";
+        }
+
+        optionBtn.className = cardStyle;
+
+        const badge = document.createElement("span");
+        badge.textContent = letters[optIdx] || String(optIdx + 1);
+        badge.className = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border " + (
+          isSelected
+            ? "bg-indigo-600 text-white border-indigo-600"
+            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
+        );
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optionText;
+        textSpan.className = "text-sm sm:text-base leading-snug font-medium";
+
+        optionBtn.appendChild(badge);
+        optionBtn.appendChild(textSpan);
+
+        optionBtn.addEventListener("click", () => {
+          selectOption(optIdx);
+        });
+
+        els.optionsContainer.appendChild(optionBtn);
+      });
+
+      renderImmediateFeedback(q, userAnswer);
+
+      // Controle dos botões Anterior, Próxima e Finalizar
+      els.prevQuestionBtn.disabled = state.currentIndex === 0;
+      els.nextQuestionBtn.classList.toggle("hidden", isLast);
+      els.finishQuizBtn.classList.toggle("hidden", !isLast);
+    }
+
+    /**
+     * Registra a escolha do usuário na questão atual.
+     */
+    function selectOption(optIdx) {
+      hideValidation();
+      state.answers[state.currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    /**
+     * Exibe ou oculta o feedback imediato quando o modo "immediate" está selecionado.
+     */
+    function renderImmediateFeedback(q, userAnswer) {
+      if (state.feedbackMode !== "immediate" || userAnswer === null) {
+        els.immediateFeedbackBox.classList.add("hidden");
+        return;
+      }
+
+      const isCorrect = userAnswer === q.correctIndex;
+      els.immediateFeedbackBox.classList.remove("hidden");
+
+      if (isCorrect) {
+        els.immediateFeedbackBox.className = "rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-1.5 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700";
+        els.immediateFeedbackTitle.className = "flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300";
+        els.immediateFeedbackTitle.textContent = "Resposta correta!";
+      } else {
+        els.immediateFeedbackBox.className = "rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-1.5 bg-rose-50 dark:bg-rose-950/50 border-rose-300 dark:border-rose-700";
+        els.immediateFeedbackTitle.className = "flex items-center gap-2 font-bold text-rose-800 dark:text-rose-300";
+        els.immediateFeedbackTitle.textContent = `Resposta incorreta. Alternativa correta: ${["A", "B", "C", "D"][q.correctIndex]}`;
+      }
+
+      els.immediateFeedbackExplanation.textContent = q.explanation;
+    }
+
+    function showValidation(msg) {
+      els.validationMessage.textContent = msg;
+      els.validationMessage.classList.remove("hidden");
+    }
+
+    function hideValidation() {
+      els.validationMessage.classList.add("hidden");
+      els.validationMessage.textContent = "";
+    }
+
+    els.prevQuestionBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        hideValidation();
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    els.nextQuestionBtn.addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        hideValidation();
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    });
+
+    els.finishQuizBtn.addEventListener("click", () => {
+      const unansweredIndices = state.answers
+        .map((ans, idx) => (ans === null ? idx + 1 : null))
+        .filter((v) => v !== null);
+
+      if (unansweredIndices.length > 0) {
+        showValidation(
+          `Ainda há ${unansweredIndices.length} questão(ões) sem resposta (${unansweredIndices.join(", ")}). Responda todas antes de finalizar para calcular sua pontuação completa.`
+        );
+        return;
+      }
+
+      hideValidation();
+      state.finishedAt = new Date();
+      renderResults();
+      showScreen("result");
+    });
+
+    /**
+     * Calcula estatísticas e renderiza a tela de resultado final + gabarito comentado.
+     */
+    function renderResults() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        if (state.answers[idx] === q.correctIndex) {
+          correct += 1;
+        }
+      });
+
+      const wrong = total - correct;
+      const percentage = Math.round((correct / total) * 100);
+
+      const displayName = state.studentName ? state.studentName : "Não informado";
+      els.resultStudentLine.innerHTML = `Aluno(a): <strong class="font-semibold text-slate-900 dark:text-white">${escapeHtml(displayName)}</strong>`;
+
+      const now = state.finishedAt || new Date();
+      els.resultTimestamp.textContent = now.toLocaleString("pt-BR", {
+        dateStyle: "short",
+        timeStyle: "short"
+      });
+
+      els.scoreFraction.textContent = `${correct}/${total}`;
+      els.correctCount.textContent = String(correct);
+      els.wrongCount.textContent = String(wrong);
+      els.percentageScore.textContent = `${percentage}%`;
+
+      let perfText = "";
+      if (percentage >= 85) {
+        perfText = "Excelente domínio do período simples! Seu desempenho demonstra segurança na identificação de sujeitos, predicados, transitividade verbal e termos da oração. Tire um print desta tela e envie.";
+      } else if (percentage >= 60) {
+        perfText = "Bom desempenho! Você já reconhece boa parte das estruturas do período simples. Revise os comentários das questões que errou, tire um print desta pontuação final e envie.";
+      } else {
+        perfText = "Resultado inicial registrado. Aproveite o gabarito comentado abaixo para reforçar os conceitos de sujeito, predicado, transitividade e termos da oração. Tire um print desta pontuação final e envie.";
+      }
+      els.performanceMessageBox.textContent = perfText;
+
+      // Renderiza gabarito comentado
+      const letters = ["A", "B", "C", "D"];
+      els.reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const userIdx = state.answers[idx];
+        const isCorrect = userIdx === q.correctIndex;
+
+        const item = document.createElement("div");
+        item.className = "rounded-2xl border p-4 sm:p-5 space-y-2.5 " + (
+          isCorrect
+            ? "border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/40 dark:bg-emerald-950/20"
+            : "border-rose-200 dark:border-rose-800/80 bg-rose-50/40 dark:bg-rose-950/20"
+        );
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "text-sm font-bold text-slate-900 dark:text-white";
+        titleEl.textContent = `Questão ${idx + 1} • ${q.topic}`;
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full " + (
+          isCorrect
+            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200"
+            : "bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200"
+        );
+        statusBadge.textContent = isCorrect ? "Acertou" : "Errou";
+
+        headerRow.appendChild(titleEl);
+        headerRow.appendChild(statusBadge);
+
+        const promptEl = document.createElement("p");
+        promptEl.className = "text-sm font-medium text-slate-800 dark:text-slate-100";
+        promptEl.textContent = q.prompt;
+
+        item.appendChild(headerRow);
+        item.appendChild(promptEl);
+
+        if (q.sentence) {
+          const sentEl = document.createElement("p");
+          sentEl.className = "text-xs sm:text-sm italic text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-900/60 px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800";
+          sentEl.textContent = `"${q.sentence}"`;
+          item.appendChild(sentEl);
+        }
+
+        const chosenText = userIdx !== null
+          ? `${letters[userIdx]}) ${q.options[userIdx]}`
+          : "Não respondida";
+
+        const correctText = `${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+        const userAnsEl = document.createElement("p");
+        userAnsEl.className = "text-xs sm:text-sm text-slate-700 dark:text-slate-300";
+        userAnsEl.innerHTML = `<strong>Sua resposta:</strong> ${escapeHtml(chosenText)}`;
+
+        const corrAnsEl = document.createElement("p");
+        corrAnsEl.className = "text-xs sm:text-sm text-emerald-800 dark:text-emerald-300";
+        corrAnsEl.innerHTML = `<strong>Gabarito:</strong> ${escapeHtml(correctText)}`;
+
+        const expEl = document.createElement("p");
+        expEl.className = "text-xs sm:text-sm text-slate-600 dark:text-slate-300 pt-1 leading-relaxed";
+        expEl.textContent = q.explanation;
+
+        item.appendChild(userAnsEl);
+        if (!isCorrect) {
+          item.appendChild(corrAnsEl);
+        }
+        item.appendChild(expEl);
+
+        els.reviewList.appendChild(item);
+      });
+    }
+
+    /**
+     * Escapa caracteres especiais para inserção segura em HTML.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Eventos de início, refazer e impressão
+    els.startQuizBtn.addEventListener("click", startQuiz);
+
+    els.retryQuizBtn.addEventListener("click", () => {
+      state.currentIndex = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      state.finishedAt = null;
+      showScreen("start");
+    });
+
+    els.printPageBtn.addEventListener("click", () => {
+      try {
+        window.print();
+      } catch (err) {
+        // Caso o ambiente bloqueie impressão direta, mantém a tela visível para captura de tela
+      }
+    });
+
+    // Inicialização da aplicação
+    initTheme();
+    showScreen("start");
+  </script>
+</body>
+</html>
